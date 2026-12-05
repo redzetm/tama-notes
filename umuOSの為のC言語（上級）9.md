@@ -673,7 +673,7 @@ fsuid / fsgid が対応する実効 ID と同じ値になります。filesystem 
 
 ### 9.7.2 filesystem user/group ID の参照と変更
 
-#### 実効 ID と別に filesystem ID を変更する API
+#### 実効 ID と別に filesystem ID を変更する API　　ここから））））））））））））））
 
 9.5 で見たように、Linux の fsuid / fsgid は通常、実効 UID / GID と同じ値です。
 実効 ID が変更されると、対応する filesystem ID も通常は新しい実効 ID に追随します。
