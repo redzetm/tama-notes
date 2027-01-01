@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 1040 560" role="img" aria-labelledby="t d">
+  <title id="t">fork、スレッド、カーネルスレッドのメモリの持ち方</title>
+  <desc id="d">forkした子は別のmm_structを参照し、スレッドは同じmm_structを参照し、カーネルスレッドのmmはNULLであることを示す図</desc>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#24405f"/></marker></defs>
+  <style>
+    text { font-family: "Noto Sans CJK JP", "Yu Gothic", sans-serif; fill: #1f2d3d; }
+    .h { font-size: 20px; font-weight: 700; } .b { font-size: 16px; font-weight: 600; } .s { font-size: 14px; }
+    .ref { stroke: #24405f; stroke-width: 2.5; fill: none; marker-end: url(#a); }
+    .task { fill: #dceafb; stroke: #24405f; stroke-width: 1.8; }
+    .mm { fill: #fff1cf; stroke: #a87718; stroke-width: 1.8; }
+    .mem { fill: #e6f3e1; stroke: #4b7a3c; stroke-width: 1.8; }
+  </style>
+  <rect width="1040" height="560" fill="#fbfcfe"/>
+  <rect x="15" y="15" width="390" height="480" rx="12" fill="none" stroke="#b8c4d2"/>
+  <rect x="420" y="15" width="370" height="480" rx="12" fill="none" stroke="#b8c4d2"/>
+  <rect x="805" y="15" width="220" height="480" rx="12" fill="none" stroke="#b8c4d2"/>
+  <text x="210" y="46" text-anchor="middle" class="h">fork()：写しを作る</text>
+  <text x="605" y="46" text-anchor="middle" class="h">スレッド：共有する</text>
+  <text x="915" y="46" text-anchor="middle" class="h">カーネルスレッド</text>
+
+  <rect x="35" y="75" width="165" height="100" rx="8" class="task"/><text x="117" y="102" text-anchor="middle" class="b">task_struct（親）</text><text x="50" y="130" class="s">pid = 1000</text><text x="50" y="157" class="s">mm ●</text>
+  <rect x="220" y="75" width="165" height="100" rx="8" class="task"/><text x="302" y="102" text-anchor="middle" class="b">task_struct（子）</text><text x="235" y="130" class="s">pid = 1001</text><text x="235" y="157" class="s">mm ●</text>
+  <rect x="35" y="235" width="165" height="76" rx="8" class="mm"/><text x="117" y="268" text-anchor="middle" class="b">mm_struct A</text><text x="117" y="294" text-anchor="middle" class="s">アドレス空間A</text>
+  <rect x="220" y="235" width="165" height="76" rx="8" class="mm"/><text x="302" y="268" text-anchor="middle" class="b">mm_struct B</text><text x="302" y="294" text-anchor="middle" class="s">アドレス空間B</text>
+  <rect x="35" y="375" width="165" height="76" rx="8" class="mem"/><text x="117" y="420" text-anchor="middle" class="b">value = 1</text>
+  <rect x="220" y="375" width="165" height="76" rx="8" class="mem"/><text x="302" y="420" text-anchor="middle" class="b">value = 100</text>
+  <path d="M117 175 V231" class="ref"/><path d="M302 175 V231" class="ref"/><path d="M117 311 V371" class="ref"/><path d="M302 311 V371" class="ref"/>
+
+  <rect x="435" y="75" width="165" height="100" rx="8" class="task"/><text x="517" y="102" text-anchor="middle" class="b" style="font-size:14px">task_struct（main）</text><text x="450" y="130" class="s">pid = 1000, tgid = 1000</text><text x="450" y="157" class="s">mm ●</text>
+  <rect x="612" y="75" width="165" height="100" rx="8" class="task"/><text x="694" y="102" text-anchor="middle" class="b" style="font-size:14px">task_struct（thread）</text><text x="627" y="130" class="s">pid = 1002, tgid = 1000</text><text x="627" y="157" class="s">mm ●</text>
+  <rect x="522" y="235" width="165" height="76" rx="8" class="mm"/><text x="605" y="268" text-anchor="middle" class="b">mm_struct A</text><text x="605" y="294" text-anchor="middle" class="s">アドレス空間A</text>
+  <rect x="522" y="375" width="165" height="76" rx="8" class="mem"/><text x="605" y="420" text-anchor="middle" class="b">value = 2</text>
+  <path d="M517 175 L570 231" class="ref"/><path d="M694 175 L640 231" class="ref"/><path d="M605 311 V371" class="ref"/>
+
+  <rect x="830" y="75" width="170" height="100" rx="8" class="task"/><text x="915" y="102" text-anchor="middle" class="b">task_struct</text><text x="845" y="130" class="s">comm = "kthreadd"</text><text x="845" y="157" class="s">mm = NULL</text>
+  <text x="915" y="250" text-anchor="middle" class="s">自分専用の</text><text x="915" y="272" text-anchor="middle" class="s">ユーザー空間はない</text>
+  <text x="915" y="330" text-anchor="middle" class="s">カーネル空間の</text><text x="915" y="352" text-anchor="middle" class="s">コードとデータだけで動く</text>
+  <line x1="40" y1="528" x2="90" y2="528" class="ref"/><text x="100" y="533" class="s">参照（ポインタや対応表をたどる関係。データの転送ではない）　　pid は説明用の値</text>
+</svg>
