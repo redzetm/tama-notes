@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="440" viewBox="0 0 1040 440" role="img" aria-labelledby="t d">
+  <title id="t">ファイルディスクリプタ、struct file、iノードの関係</title><desc id="d">fd3とfd5は同じstruct fileを参照し、fd4は別のstruct fileを参照し、二つのstruct fileは同じiノードにたどり着くことを示す図</desc>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#24405f"/></marker><marker id="r" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#b3402a"/></marker></defs><style>text { font-family: "Noto Sans CJK JP", "Yu Gothic", sans-serif; fill: #1f2d3d; } .h { font-size: 20px; font-weight: 700; } .b { font-size: 17px; font-weight: 600; } .s { font-size: 15px; } .ref { stroke: #24405f; stroke-width: 2.5; fill: none; marker-end: url(#a); } .dash { stroke: #b3402a; stroke-width: 2.5; fill: none; stroke-dasharray: 8 6; marker-end: url(#r); } .line { stroke: #5b6f86; stroke-width: 2; fill: none; } .hot { stroke: #b3402a; stroke-width: 4; fill: none; } .d { fill: #dceafb; stroke: #24405f; stroke-width: 1.8; } .f { fill: #e6f3e1; stroke: #4b7a3c; stroke-width: 1.8; } .y { fill: #fff1cf; stroke: #a87718; stroke-width: 1.8; } .p { fill: #f8e0da; stroke: #b3402a; stroke-width: 1.8; } .w { fill: #fff; stroke: #24405f; stroke-width: 1.5; }</style><rect width="1040" height="440" fill="#fbfcfe"/>
+  <text x="130" y="36" text-anchor="middle" class="h">fdの表</text><text x="130" y="60" text-anchor="middle" class="s">プロセスごと</text>
+  <text x="455" y="36" text-anchor="middle" class="h">struct file</text><text x="455" y="60" text-anchor="middle" class="s">open() 1回ごと</text>
+  <text x="850" y="36" text-anchor="middle" class="h">struct inode</text><text x="850" y="60" text-anchor="middle" class="s">ファイル1個ごと</text>
+  <rect x="40" y="84" width="180" height="270" class="w"/>
+  <text x="58" y="112" class="s">0、1、2：標準入出力</text>
+  <rect x="52" y="130" width="156" height="50" class="d"/><text x="130" y="161" text-anchor="middle" class="b">3（a）</text>
+  <rect x="52" y="205" width="156" height="50" class="d"/><text x="130" y="236" text-anchor="middle" class="b">4（b）</text>
+  <rect x="52" y="280" width="156" height="50" class="d"/><text x="130" y="311" text-anchor="middle" class="b">5（c）</text>
+  <rect x="340" y="90" width="230" height="110" rx="10" class="y"/><text x="360" y="120" class="b">f_pos = 3</text><text x="360" y="148" class="s">f_mode：読む許可</text><text x="360" y="174" class="s">f_op、f_inode …</text>
+  <rect x="340" y="230" width="230" height="110" rx="10" class="y"/><text x="360" y="260" class="b">f_pos = 1</text><text x="360" y="288" class="s">f_mode：読む許可</text><text x="360" y="314" class="s">f_op、f_inode …</text>
+  <rect x="730" y="130" width="240" height="160" rx="10" class="f"/><text x="850" y="162" text-anchor="middle" class="b">abc.txt のiノード</text><text x="750" y="194" class="s">i_size = 6</text><text x="750" y="220" class="s">i_mode、i_uid、i_gid</text><text x="750" y="246" class="s">データの場所</text><text x="750" y="272" class="s">（名前は持たない）</text>
+  <path d="M208 155 L336 145" class="ref"/><path d="M208 230 L336 280" class="ref"/><path d="M208 305 C270 300 270 190 336 175" class="ref"/>
+  <path d="M570 145 L726 185" class="ref"/><path d="M570 285 L726 235" class="ref"/>
+  <line x1="40" y1="402" x2="90" y2="402" class="ref"/><text x="100" y="407" class="s">参照（ポインタ）　　値は、本文の実験が終わった時点のもの</text>
+</svg>
