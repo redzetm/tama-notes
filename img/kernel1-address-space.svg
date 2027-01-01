@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="620" viewBox="0 0 1040 620" role="img" aria-labelledby="t d">
+  <title id="t">プロセスのアドレス空間</title><desc id="d">プロセスAとBのアドレス空間のうち、ユーザー空間は別々の内容を持ち、libcの命令など一部の物理メモリは共有し、カーネル空間は全プロセスで共通であることを示す図</desc>
+  <style> text { font-family: "Noto Sans CJK JP", "Yu Gothic", sans-serif; fill: #1f2d3d; } .h { font-size: 20px; font-weight: 700; } .b { font-size: 16px; font-weight: 600; } .s { font-size: 14px; } .go { stroke: #24405f; stroke-width: 2.5; fill: none; marker-end: url(#a); } .u1 { fill: #dceafb; stroke: #24405f; stroke-width: 1.8; } .u2 { fill: #e6f3e1; stroke: #4b7a3c; stroke-width: 1.8; } .k { fill: #fff1cf; stroke: #a87718; stroke-width: 1.8; } .i { fill: #f8e0da; stroke: #b3402a; stroke-width: 1.8; } .sep { stroke: #b3402a; stroke-width: 2.2; stroke-dasharray: 10 7; } </style><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#24405f"/></marker></defs><rect width="1040" height="620" fill="#fbfcfe"/>
+  <text x="170" y="34" text-anchor="middle" class="h">プロセスA</text><text x="520" y="34" text-anchor="middle" class="h">物理メモリ</text><text x="870" y="34" text-anchor="middle" class="h">プロセスB</text>
+  <rect x="50" y="56" width="240" height="80" class="k"/><text x="170" y="90" text-anchor="middle" class="b">カーネル空間</text><text x="170" y="114" text-anchor="middle" class="s">ユーザーモードでは使えない</text>
+  <rect x="750" y="56" width="240" height="80" class="k"/><text x="870" y="90" text-anchor="middle" class="b">カーネル空間</text><text x="870" y="114" text-anchor="middle" class="s">ユーザーモードでは使えない</text>
+  <text x="170" y="162" text-anchor="middle" class="s">（使われない広い範囲）</text><text x="870" y="162" text-anchor="middle" class="s">（使われない広い範囲）</text>
+  <rect x="50" y="178" width="240" height="56" class="u1"/><text x="170" y="212" text-anchor="middle" class="b">スタック</text>
+  <rect x="50" y="258" width="240" height="56" class="u1"/><text x="170" y="292" text-anchor="middle" class="b">libc の命令</text>
+  <rect x="50" y="338" width="240" height="56" class="u1"/><text x="170" y="372" text-anchor="middle" class="b">ヒープ</text>
+  <rect x="50" y="418" width="240" height="56" class="u1"/><text x="170" y="452" text-anchor="middle" class="b">データ（value）</text>
+  <rect x="50" y="498" width="240" height="56" class="u1"/><text x="170" y="532" text-anchor="middle" class="b">プログラムの命令</text>
+  <rect x="750" y="178" width="240" height="56" class="u2"/><text x="870" y="212" text-anchor="middle" class="b">スタック</text>
+  <rect x="750" y="258" width="240" height="56" class="u2"/><text x="870" y="292" text-anchor="middle" class="b">libc の命令</text>
+  <rect x="750" y="338" width="240" height="56" class="u2"/><text x="870" y="372" text-anchor="middle" class="b">ヒープ</text>
+  <rect x="750" y="418" width="240" height="56" class="u2"/><text x="870" y="452" text-anchor="middle" class="b">データ（value）</text>
+  <rect x="750" y="498" width="240" height="56" class="u2"/><text x="870" y="532" text-anchor="middle" class="b">プログラムの命令</text>
+  <rect x="430" y="66" width="180" height="60" rx="8" class="k"/><text x="520" y="102" text-anchor="middle" class="b">カーネル</text>
+  <rect x="430" y="256" width="180" height="60" rx="8" class="i"/><text x="520" y="292" text-anchor="middle" class="b">libc の命令（1つ）</text>
+  <rect x="430" y="392" width="180" height="46" rx="8" class="u1"/><text x="520" y="421" text-anchor="middle" class="b">A の value</text>
+  <rect x="430" y="454" width="180" height="46" rx="8" class="u2"/><text x="520" y="483" text-anchor="middle" class="b">B の value</text>
+  <path d="M290 96 H426" class="go"/><path d="M750 96 H614" class="go"/><path d="M290 286 H426" class="go"/><path d="M750 286 H614" class="go"/><path d="M290 446 L426 418" class="go"/><path d="M750 446 L614 474" class="go"/>
+  <text x="24" y="574" class="s">下ほど小さいアドレス</text>
+  <line x1="200" y1="596" x2="250" y2="596" class="go"/><text x="262" y="601" class="s">参照（ページテーブルによる対応）。主なものだけを描いた。箱の大きさは、実際の大きさとは関係がない。</text>
+</svg>
