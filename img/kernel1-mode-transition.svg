@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="400" viewBox="0 0 1040 400" role="img" aria-labelledby="t d">
+  <title id="t">ユーザーモードとカーネルモードの間の移動</title><desc id="d">プロセス1がシステムコールでカーネルモードに入って戻り、タイマー割り込みをきっかけにプロセス2へ切り替わり、その後デバイスの割り込みを処理して戻る流れを示す図</desc>
+  <style> text { font-family: "Noto Sans CJK JP", "Yu Gothic", sans-serif; fill: #1f2d3d; } .h { font-size: 20px; font-weight: 700; } .b { font-size: 16px; font-weight: 600; } .s { font-size: 14px; } .go { stroke: #24405f; stroke-width: 2.5; fill: none; marker-end: url(#a); } .u1 { fill: #dceafb; stroke: #24405f; stroke-width: 1.8; } .u2 { fill: #e6f3e1; stroke: #4b7a3c; stroke-width: 1.8; } .k { fill: #fff1cf; stroke: #a87718; stroke-width: 1.8; } .i { fill: #f8e0da; stroke: #b3402a; stroke-width: 1.8; } .sep { stroke: #b3402a; stroke-width: 2.2; stroke-dasharray: 10 7; } </style><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#24405f"/></marker></defs><rect width="1040" height="400" fill="#fbfcfe"/>
+  <text x="20" y="34" class="h">ユーザーモード</text><line x1="20" y1="170" x2="1020" y2="170" class="sep"/><text x="20" y="330" class="h">カーネルモード</text>
+  <rect x="30" y="70" width="130" height="60" rx="10" class="u1"/><text x="95" y="106" text-anchor="middle" class="b">プロセス1</text>
+  <rect x="160" y="215" width="140" height="70" rx="10" class="u1"/><text x="230" y="245" text-anchor="middle" class="b">システムコール</text><text x="230" y="268" text-anchor="middle" class="s">の処理</text>
+  <rect x="300" y="70" width="130" height="60" rx="10" class="u1"/><text x="365" y="106" text-anchor="middle" class="b">プロセス1</text>
+  <rect x="418" y="215" width="116" height="70" rx="10" class="i"/><text x="476" y="245" text-anchor="middle" class="b">タイマー</text><text x="476" y="268" text-anchor="middle" class="s">割り込みの処理</text>
+  <rect x="574" y="215" width="112" height="70" rx="10" class="k"/><text x="630" y="245" text-anchor="middle" class="b">スケジューラ</text><text x="630" y="268" text-anchor="middle" class="s">1 から 2 へ</text>
+  <rect x="682" y="70" width="110" height="60" rx="10" class="u2"/><text x="737" y="106" text-anchor="middle" class="b">プロセス2</text>
+  <rect x="784" y="215" width="130" height="70" rx="10" class="i"/><text x="849" y="245" text-anchor="middle" class="b">デバイスの</text><text x="849" y="268" text-anchor="middle" class="s">割り込みの処理</text>
+  <rect x="905" y="70" width="110" height="60" rx="10" class="u2"/><text x="960" y="106" text-anchor="middle" class="b">プロセス2</text>
+  <path d="M130 130 L190 211" class="go"/><path d="M270 215 L330 134" class="go"/><path d="M400 130 L460 211" class="go"/><path d="M534 250 H570" class="go"/><path d="M650 215 L715 134" class="go"/><path d="M765 130 L825 211" class="go"/><path d="M880 215 L940 134" class="go"/>
+  <line x1="170" y1="350" x2="1000" y2="350" class="go"/><text x="180" y="376" class="s">時間</text><text x="330" y="376" class="s">矢印は処理の移動。CPUは1個なので、同じ時刻に動いている箱は一つだけ。</text>
+</svg>
