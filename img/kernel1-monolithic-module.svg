@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640" role="img" aria-labelledby="t d">
+  <title id="t">モノリシックカーネルとモジュールの配置</title>
+  <desc id="d">ユーザー空間のプロセスはそれぞれ別のアドレス空間を持ち、カーネル本体の各部品と読み込まれたモジュールは一つのカーネル空間を共有し、関数呼び出しで処理を渡すことを示す図</desc>
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#24405f"/></marker>
+    <marker id="r" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#b3402a"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans CJK JP", "Yu Gothic", sans-serif; fill: #1f2d3d; }
+    .h { font-size: 20px; font-weight: 700; } .b { font-size: 17px; font-weight: 600; } .s { font-size: 14px; }
+    .call { stroke: #24405f; stroke-width: 2.5; fill: none; marker-end: url(#a); }
+    .sys { stroke: #b3402a; stroke-width: 3; fill: none; marker-end: url(#r); }
+    .box { fill: #fff; stroke: #24405f; stroke-width: 1.8; }
+  </style>
+  <rect width="1000" height="640" fill="#fbfcfe"/>
+  <text x="30" y="36" class="h">ユーザー空間（プロセスごとに別のアドレス空間）</text>
+  <rect x="60" y="56" width="250" height="84" rx="10" fill="#e6f3e1" stroke="#4b7a3c" stroke-width="2"/>
+  <text x="185" y="92" text-anchor="middle" class="b">hello</text><text x="185" y="118" text-anchor="middle" class="s">write() を呼ぶ</text>
+  <rect x="375" y="56" width="250" height="84" rx="10" fill="#e6f3e1" stroke="#4b7a3c" stroke-width="2"/>
+  <text x="500" y="92" text-anchor="middle" class="b">bash</text><text x="500" y="118" text-anchor="middle" class="s">hello の変数は見えない</text>
+  <rect x="690" y="56" width="250" height="84" rx="10" fill="#e6f3e1" stroke="#4b7a3c" stroke-width="2"/>
+  <text x="815" y="92" text-anchor="middle" class="b">cat</text><text x="815" y="118" text-anchor="middle" class="s">hello の変数は見えない</text>
+  <line x1="20" y1="178" x2="980" y2="178" stroke="#b3402a" stroke-width="2.5" stroke-dasharray="10 7"/>
+  <text x="975" y="170" text-anchor="end" class="s">ここを越えるには syscall 命令などが必要</text>
+  <rect x="30" y="200" width="940" height="360" rx="14" fill="#e3edf9" stroke="#24405f" stroke-width="2.5"/>
+  <text x="215" y="230" class="h">カーネル空間（全部品で一つのアドレス空間を共有）</text>
+  <rect x="55" y="250" width="590" height="290" rx="10" fill="#f4f8fd" stroke="#6b86a6" stroke-width="1.6"/>
+  <text x="215" y="276" class="s">起動時に読み込まれるカーネル本体</text>
+  <rect x="80" y="292" width="210" height="58" rx="8" class="box"/><text x="185" y="327" text-anchor="middle" class="b">システムコール処理</text>
+  <rect x="80" y="382" width="210" height="58" rx="8" class="box"/><text x="185" y="408" text-anchor="middle" class="b">VFS</text><text x="185" y="430" text-anchor="middle" class="s">ファイル操作の共通処理</text>
+  <rect x="80" y="470" width="210" height="52" rx="8" class="box"/><text x="185" y="502" text-anchor="middle" class="b">端末（tty）</text>
+  <rect x="410" y="292" width="210" height="58" rx="8" class="box"/><text x="515" y="327" text-anchor="middle" class="b">スケジューラ</text>
+  <rect x="410" y="382" width="210" height="58" rx="8" class="box"/><text x="515" y="417" text-anchor="middle" class="b">メモリ管理</text>
+  <rect x="410" y="470" width="210" height="52" rx="8" class="box"/><text x="515" y="502" text-anchor="middle" class="b">ext4（=y の場合）</text>
+  <rect x="690" y="250" width="255" height="290" rx="10" fill="#fff4dd" stroke="#b9862b" stroke-width="1.8" stroke-dasharray="7 5"/>
+  <text x="706" y="276" class="s">後から読み込まれるモジュール</text>
+  <rect x="715" y="382" width="205" height="58" rx="8" class="box"/><text x="817" y="417" text-anchor="middle" class="b">xfs（=m の場合）</text>
+  <rect x="715" y="470" width="205" height="52" rx="8" class="box"/><text x="817" y="502" text-anchor="middle" class="b">各種ドライバ</text>
+  <path d="M185 140 V288" class="sys"/>
+  <path d="M185 350 V378" class="call"/>
+  <path d="M185 440 V466" class="call"/>
+  <path d="M290 425 C350 430 350 490 406 496" class="call"/>
+  <path d="M290 400 C340 366 380 364 440 364 H660 C690 364 690 411 711 411" class="call"/>
+  <line x1="60" y1="596" x2="110" y2="596" class="sys"/><text x="120" y="601" class="s">処理の移動（CPUの権限も切り替わる）</text>
+  <line x1="480" y1="596" x2="530" y2="596" class="call"/><text x="540" y="601" class="s">処理の移動（通常の関数呼び出し。権限は変わらない）</text>
+</svg>
