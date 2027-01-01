@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="450" viewBox="0 0 1000 450" role="img" aria-labelledby="t d">
+  <title id="t">ハードリンクとシンボリックリンク</title><desc id="d">a.txtとb.txtは同じiノードを参照し、s.txtは別のiノードを持ち、その中身がa.txtという名前であることを示す図</desc>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#24405f"/></marker><marker id="r" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#b3402a"/></marker></defs><style>text { font-family: "Noto Sans CJK JP", "Yu Gothic", sans-serif; fill: #1f2d3d; } .h { font-size: 20px; font-weight: 700; } .b { font-size: 17px; font-weight: 600; } .s { font-size: 15px; } .ref { stroke: #24405f; stroke-width: 2.5; fill: none; marker-end: url(#a); } .dash { stroke: #b3402a; stroke-width: 2.5; fill: none; stroke-dasharray: 8 6; marker-end: url(#r); } .line { stroke: #5b6f86; stroke-width: 2; fill: none; } .hot { stroke: #b3402a; stroke-width: 4; fill: none; } .d { fill: #dceafb; stroke: #24405f; stroke-width: 1.8; } .f { fill: #e6f3e1; stroke: #4b7a3c; stroke-width: 1.8; } .y { fill: #fff1cf; stroke: #a87718; stroke-width: 1.8; } .p { fill: #f8e0da; stroke: #b3402a; stroke-width: 1.8; } .w { fill: #fff; stroke: #24405f; stroke-width: 1.5; }</style><rect width="1000" height="450" fill="#fbfcfe"/>
+  <text x="150" y="36" text-anchor="middle" class="h">ディレクトリの中の表</text><text x="520" y="36" text-anchor="middle" class="h">iノード</text><text x="860" y="36" text-anchor="middle" class="h">中身</text>
+  <rect x="30" y="56" width="240" height="300" class="w"/>
+  <text x="50" y="84" class="s">名前</text><text x="160" y="84" class="s">iノード番号</text><line x1="30" y1="98" x2="270" y2="98" class="line"/>
+  <rect x="40" y="112" width="220" height="50" class="d"/><text x="54" y="143" class="b">a.txt</text><text x="160" y="143" class="b">30539803</text>
+  <rect x="40" y="186" width="220" height="50" class="d"/><text x="54" y="217" class="b">b.txt</text><text x="160" y="217" class="b">30539803</text>
+  <rect x="40" y="286" width="220" height="50" class="p"/><text x="54" y="317" class="b">s.txt</text><text x="160" y="317" class="b">30539804</text>
+  <rect x="400" y="110" width="240" height="128" rx="10" class="y"/><text x="520" y="138" text-anchor="middle" class="b">30539803</text><text x="420" y="168" class="s">種類：通常ファイル</text><text x="420" y="194" class="s">リンク数：2</text><text x="420" y="220" class="s">権限、所有者、大きさ…</text>
+  <rect x="400" y="270" width="240" height="84" rx="10" class="y"/><text x="520" y="298" text-anchor="middle" class="b">30539804</text><text x="420" y="324" class="s">種類：シンボリックリンク</text><text x="420" y="346" class="s">リンク数：1</text>
+  <rect x="770" y="136" width="180" height="74" rx="10" class="f"/><text x="860" y="180" text-anchor="middle" class="b">one</text>
+  <rect x="770" y="276" width="180" height="70" rx="10" class="p"/><text x="860" y="317" text-anchor="middle" class="b">"a.txt"</text>
+  <path d="M260 137 L396 160" class="ref"/><path d="M260 211 L396 190" class="ref"/><path d="M260 311 H396" class="ref"/><path d="M640 174 H766" class="ref"/><path d="M640 311 H766" class="ref"/>
+  <path d="M860 346 V384 H14 V137 H36" class="dash"/>
+  <line x1="40" y1="420" x2="90" y2="420" class="ref"/><text x="100" y="425" class="s">参照（番号や位置で直接たどる）</text>
+  <line x1="400" y1="420" x2="450" y2="420" class="dash"/><text x="460" y="425" class="s">名前をもう一度探し直す（a.txt がなければ失敗する）</text>
+</svg>
