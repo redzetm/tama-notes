@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="450" viewBox="0 0 1040 450" role="img" aria-labelledby="t d">
+  <title id="t">カーネル実行パスの交互実行</title><desc id="d">ユーザーモード、システムコールや例外の処理、後回し処理、割り込み処理の4段を、1個のCPUが行き来する様子を示す図</desc>
+  <style> text { font-family: "Noto Sans CJK JP", "Yu Gothic", sans-serif; fill: #1f2d3d; } .h { font-size: 20px; font-weight: 700; } .b { font-size: 16px; font-weight: 600; } .s { font-size: 14px; } .go { stroke: #24405f; stroke-width: 2.5; fill: none; marker-end: url(#a); } .u1 { fill: #dceafb; stroke: #24405f; stroke-width: 1.8; } .u2 { fill: #e6f3e1; stroke: #4b7a3c; stroke-width: 1.8; } .k { fill: #fff1cf; stroke: #a87718; stroke-width: 1.8; } .i { fill: #f8e0da; stroke: #b3402a; stroke-width: 1.8; } .sep { stroke: #b3402a; stroke-width: 2.2; stroke-dasharray: 10 7; } </style><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#24405f"/></marker></defs><rect width="1040" height="450" fill="#fbfcfe"/>
+  <text x="20" y="62" class="b">ユーザーモード</text><line x1="20" y1="100" x2="1020" y2="100" class="sep"/>
+  <text x="20" y="140" class="b">システムコール、例外</text><text x="20" y="162" class="s">待ってよい</text>
+  <text x="20" y="232" class="b">後回し処理</text><text x="20" y="254" class="s">softirq。待てない</text>
+  <text x="20" y="324" class="b">割り込み処理</text><text x="20" y="346" class="s">hardirq。待てない</text>
+  <rect x="200" y="36" width="90" height="46" rx="8" class="u1"/><text x="245" y="65" text-anchor="middle" class="b">User</text>
+  <rect x="305" y="122" width="90" height="46" rx="8" class="k"/><text x="350" y="151" text-anchor="middle" class="b">Excp</text>
+  <rect x="410" y="36" width="90" height="46" rx="8" class="u1"/><text x="455" y="65" text-anchor="middle" class="b">User</text>
+  <rect x="515" y="306" width="90" height="46" rx="8" class="i"/><text x="560" y="335" text-anchor="middle" class="b">Intr 1</text>
+  <rect x="620" y="214" width="90" height="46" rx="8" class="u2"/><text x="665" y="243" text-anchor="middle" class="b">Soft</text>
+  <rect x="725" y="306" width="90" height="46" rx="8" class="i"/><text x="770" y="335" text-anchor="middle" class="b">Intr 2</text>
+  <rect x="830" y="214" width="90" height="46" rx="8" class="u2"/><text x="875" y="243" text-anchor="middle" class="b">Soft</text>
+  <rect x="930" y="36" width="90" height="46" rx="8" class="u1"/><text x="975" y="65" text-anchor="middle" class="b">User</text>
+  <path d="M275 82 L325 118" class="go"/><path d="M375 122 L425 86" class="go"/><path d="M480 82 L545 302" class="go"/><path d="M590 306 L635 264" class="go"/><path d="M695 260 L740 302" class="go"/><path d="M800 306 L845 264" class="go"/><path d="M895 214 L955 86" class="go"/>
+  <line x1="200" y1="395" x2="1010" y2="395" class="go"/><text x="204" y="424" class="s">時間</text><text x="290" y="424" class="s">矢印は処理の移動。Intr 1 の仕上げ（Soft）の途中に、別の割り込み Intr 2 が入り、終わると続きに戻る。</text>
+</svg>
