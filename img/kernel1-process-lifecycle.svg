@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="400" viewBox="0 0 1040 400" role="img" aria-labelledby="t d">
+  <title id="t">プロセスの一生</title><desc id="d">親がforkで子を作り、子がexecveで別のプログラムになり、終了してゾンビになり、親がwaitで結果を受け取ると消える流れを示す図</desc>
+  <style> text { font-family: "Noto Sans CJK JP", "Yu Gothic", sans-serif; fill: #1f2d3d; } .h { font-size: 20px; font-weight: 700; } .b { font-size: 16px; font-weight: 600; } .s { font-size: 14px; } .go { stroke: #24405f; stroke-width: 2.5; fill: none; marker-end: url(#a); } .dash { stroke: #b3402a; stroke-width: 2.5; fill: none; stroke-dasharray: 8 6; marker-end: url(#r); } .p { fill: #dceafb; stroke: #24405f; stroke-width: 1.8; } .c { fill: #e6f3e1; stroke: #4b7a3c; stroke-width: 1.8; } .z { fill: #f8e0da; stroke: #b3402a; stroke-width: 1.8; } .w { fill: #fff1cf; stroke: #a87718; stroke-width: 1.8; } </style><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#24405f"/></marker><marker id="r" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#b3402a"/></marker></defs><rect width="1040" height="400" fill="#fbfcfe"/>
+  <text x="20" y="92" class="h">親</text><text x="20" y="252" class="h">子</text>
+  <rect x="70" y="60" width="150" height="54" rx="8" class="p"/><text x="145" y="93" text-anchor="middle" class="b">シェル</text>
+  <rect x="300" y="60" width="480" height="54" rx="8" class="w"/><text x="540" y="93" text-anchor="middle" class="b">wait4() で待つ（CPUは使わない）</text>
+  <rect x="850" y="60" width="160" height="54" rx="8" class="p"/><text x="930" y="93" text-anchor="middle" class="b">シェルの続き</text>
+  <rect x="180" y="220" width="150" height="54" rx="8" class="p"/><text x="255" y="253" text-anchor="middle" class="b">シェルの写し</text>
+  <rect x="400" y="220" width="170" height="54" rx="8" class="c"/><text x="485" y="253" text-anchor="middle" class="b">ls として動く</text>
+  <rect x="650" y="220" width="160" height="54" rx="8" class="z"/><text x="730" y="245" text-anchor="middle" class="b">ゾンビ</text><text x="730" y="265" text-anchor="middle" class="s">終了の記録だけ</text>
+  <text x="935" y="253" text-anchor="middle" class="b">消える</text>
+  <path d="M220 87 H296" class="go"/><path d="M200 114 L235 216" class="go"/><text x="150" y="172" class="s">fork()</text>
+  <path d="M330 247 H396" class="go"/><text x="363" y="236" text-anchor="middle" class="s">execve()</text>
+  <path d="M570 247 H646" class="go"/><text x="608" y="236" text-anchor="middle" class="s">_exit()</text>
+  <path d="M700 220 L720 118" class="dash"/><text x="622" y="172" class="s">SIGCHLD</text>
+  <path d="M780 87 H846" class="go"/><path d="M810 247 H896" class="go"/><path d="M770 114 L850 230" class="dash"/><text x="826" y="172" class="s">結果を受け取り、片付ける</text>
+  <line x1="40" y1="330" x2="90" y2="330" class="go"/><text x="102" y="335" class="s">時間の流れと、プロセスの変化</text>
+  <line x1="400" y1="330" x2="450" y2="330" class="dash"/><text x="462" y="335" class="s">通知や、相手への働きかけ</text>
+  <text x="40" y="374" class="s">時間は左から右へ進む。ゾンビの幅は、親が wait4() を呼ぶまでの長さで変わる。</text>
+</svg>
