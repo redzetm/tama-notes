@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480" role="img" aria-labelledby="t d">
+  <title id="t">ディレクトリツリーの例</title><desc id="d">ルートディレクトリの下にdev、etc、home、usr、binがあり、/etc/hostnameへの道筋を太線で示した図</desc>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#24405f"/></marker><marker id="r" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#b3402a"/></marker></defs><style>text { font-family: "Noto Sans CJK JP", "Yu Gothic", sans-serif; fill: #1f2d3d; } .h { font-size: 20px; font-weight: 700; } .b { font-size: 17px; font-weight: 600; } .s { font-size: 15px; } .ref { stroke: #24405f; stroke-width: 2.5; fill: none; marker-end: url(#a); } .dash { stroke: #b3402a; stroke-width: 2.5; fill: none; stroke-dasharray: 8 6; marker-end: url(#r); } .line { stroke: #5b6f86; stroke-width: 2; fill: none; } .hot { stroke: #b3402a; stroke-width: 4; fill: none; } .d { fill: #dceafb; stroke: #24405f; stroke-width: 1.8; } .f { fill: #e6f3e1; stroke: #4b7a3c; stroke-width: 1.8; } .y { fill: #fff1cf; stroke: #a87718; stroke-width: 1.8; } .p { fill: #f8e0da; stroke: #b3402a; stroke-width: 1.8; } .w { fill: #fff; stroke: #24405f; stroke-width: 1.5; }</style><rect width="1000" height="480" fill="#fbfcfe"/>
+  <path d="M500 70 L120 150" class="line"/><path d="M500 70 L310 150" class="hot"/><path d="M500 70 V150" class="line"/><path d="M500 70 L690 150" class="line"/><path d="M500 70 L880 150" class="line"/>
+  <path d="M120 196 L70 270" class="line"/><path d="M120 196 L180 270" class="line"/><path d="M310 196 V270" class="hot"/><path d="M500 196 V270" class="line"/><path d="M690 196 V270" class="line"/><path d="M690 316 L630 380" class="line"/><path d="M690 316 L760 380" class="line"/>
+  <rect x="440" y="24" width="120" height="46" class="d"/><text x="500" y="53" text-anchor="middle" class="b">/</text>
+  <rect x="60" y="150" width="120" height="46" class="d"/><text x="120" y="179" text-anchor="middle" class="b">dev</text>
+  <rect x="250" y="150" width="120" height="46" class="d"/><text x="310" y="179" text-anchor="middle" class="b">etc</text>
+  <rect x="440" y="150" width="120" height="46" class="d"/><text x="500" y="179" text-anchor="middle" class="b">home</text>
+  <rect x="630" y="150" width="120" height="46" class="d"/><text x="690" y="179" text-anchor="middle" class="b">usr</text>
+  <rect x="820" y="150" width="120" height="46" rx="23" class="p"/><text x="880" y="179" text-anchor="middle" class="b">bin</text>
+  <rect x="20" y="270" width="96" height="46" rx="23" class="f"/><text x="68" y="299" text-anchor="middle" class="b">null</text>
+  <rect x="132" y="270" width="96" height="46" rx="23" class="f"/><text x="180" y="299" text-anchor="middle" class="b">vda2</text>
+  <rect x="245" y="270" width="130" height="46" rx="23" class="f"/><text x="310" y="299" text-anchor="middle" class="b">hostname</text>
+  <rect x="440" y="270" width="120" height="46" class="d"/><text x="500" y="299" text-anchor="middle" class="b">tama</text>
+  <rect x="630" y="270" width="120" height="46" class="d"/><text x="690" y="299" text-anchor="middle" class="b">bin</text>
+  <rect x="575" y="380" width="110" height="46" rx="23" class="f"/><text x="630" y="409" text-anchor="middle" class="b">ls</text>
+  <rect x="705" y="380" width="110" height="46" rx="23" class="f"/><text x="760" y="409" text-anchor="middle" class="b">passwd</text>
+  <path d="M880 196 C880 270 830 293 756 293" class="dash"/><text x="862" y="228" class="s" text-anchor="end">中身は "usr/bin"</text>
+  <rect x="30" y="350" width="26" height="20" class="d"/><text x="66" y="366" class="s">ディレクトリ</text>
+  <rect x="30" y="380" width="26" height="20" rx="10" class="f"/><text x="66" y="396" class="s">ディレクトリ以外のファイル</text>
+  <rect x="30" y="410" width="26" height="20" rx="10" class="p"/><text x="66" y="426" class="s">シンボリックリンク（破線は読み替え先）</text>
+  <line x1="28" y1="448" x2="58" y2="448" class="hot"/><text x="66" y="453" class="s">/etc/hostname をたどる道筋</text>
+</svg>
