@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440" role="img" aria-labelledby="t d">
+  <title id="t">セッションとプロセスグループ</title><desc id="d">一つのセッションの中に三つのプロセスグループがあり、端末は前面の一つのグループだけを指していることを示す図</desc>
+  <style> text { font-family: "Noto Sans CJK JP", "Yu Gothic", sans-serif; fill: #1f2d3d; } .h { font-size: 20px; font-weight: 700; } .b { font-size: 16px; font-weight: 600; } .s { font-size: 14px; } .go { stroke: #24405f; stroke-width: 2.5; fill: none; marker-end: url(#a); } .dash { stroke: #b3402a; stroke-width: 2.5; fill: none; stroke-dasharray: 8 6; marker-end: url(#r); } .p { fill: #dceafb; stroke: #24405f; stroke-width: 1.8; } .c { fill: #e6f3e1; stroke: #4b7a3c; stroke-width: 1.8; } .z { fill: #f8e0da; stroke: #b3402a; stroke-width: 1.8; } .w { fill: #fff1cf; stroke: #a87718; stroke-width: 1.8; } </style><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#24405f"/></marker><marker id="r" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#b3402a"/></marker></defs><rect width="1000" height="440" fill="#fbfcfe"/>
+  <rect x="30" y="50" width="690" height="310" rx="14" fill="none" stroke="#5b6f86" stroke-width="2.2" stroke-dasharray="10 6"/><text x="48" y="36" class="h">セッション（SID = 910456）</text>
+  <rect x="55" y="80" width="190" height="250" rx="12" class="p"/><text x="150" y="110" text-anchor="middle" class="s">PGID 910456</text>
+  <rect x="80" y="150" width="140" height="64" rx="8" fill="#fff" stroke="#24405f" stroke-width="1.6"/><text x="150" y="178" text-anchor="middle" class="b">bash</text><text x="150" y="200" text-anchor="middle" class="s">910456</text>
+  <rect x="280" y="80" width="190" height="250" rx="12" class="w"/><text x="375" y="110" text-anchor="middle" class="s">PGID 910462（背面）</text>
+  <rect x="305" y="150" width="140" height="64" rx="8" fill="#fff" stroke="#a87718" stroke-width="1.6"/><text x="375" y="178" text-anchor="middle" class="b">sleep</text><text x="375" y="200" text-anchor="middle" class="s">910462</text>
+  <rect x="305" y="240" width="140" height="64" rx="8" fill="#fff" stroke="#a87718" stroke-width="1.6"/><text x="375" y="268" text-anchor="middle" class="b">cat</text><text x="375" y="290" text-anchor="middle" class="s">910463</text>
+  <rect x="505" y="80" width="190" height="250" rx="12" class="c"/><text x="600" y="110" text-anchor="middle" class="s">PGID 910465（前面）</text>
+  <rect x="530" y="150" width="140" height="64" rx="8" fill="#fff" stroke="#4b7a3c" stroke-width="1.6"/><text x="600" y="178" text-anchor="middle" class="b">ps</text><text x="600" y="200" text-anchor="middle" class="s">910465</text>
+  <rect x="800" y="130" width="160" height="104" rx="10" class="z"/><text x="880" y="172" text-anchor="middle" class="b">端末</text><text x="880" y="200" text-anchor="middle" class="s">前面 = 910465</text>
+  <path d="M800 182 H699" class="go"/>
+  <line x1="60" y1="400" x2="110" y2="400" class="go"/><text x="122" y="405" class="s">参照（端末が、前面のグループの番号を持つ）。Ctrl+C のシグナルは、このグループの全員に届く。</text>
+</svg>
